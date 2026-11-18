@@ -1,0 +1,8 @@
+file	md5	url	what
+motus41.profiles_sparse.npz	2318a6f8986221806da4c56f4d389b93	https://zenodo.org/records/21509551/files/motus41.profiles_sparse.npz?download=1	mOTUs v4.1 read counts, 119,563 mOTUs x 115,013 samples (Zenodo 10.5281/zenodo.21509551)
+motus41.profiles_motu_index.csv.gz	983b52b29a68da137ba046e0bc0df1bc	https://zenodo.org/records/21509551/files/motus41.profiles_motu_index.csv.gz?download=1	row labels (mOTU IDs) of the read-count matrix
+motus41.profiles_sample_index.csv.gz	e7fbe56e448e5ea225e966c70eb9919a	https://zenodo.org/records/21509551/files/motus41.profiles_sample_index.csv.gz?download=1	column labels (sample IDs) of the read-count matrix
+mOTUs4.0_genome-metadata-20250702.alpha.tsv.gz	4d18c8267d304c3b5cb8e0dab177d034	https://sunagawalab.ethz.ch/share/MOTUS/database/4.0/data/mOTUs4.0_genome-metadata-20250702.alpha.tsv.gz	mOTUs-db 4.0 genome metadata: size, completeness, contamination, MAG status, GTDB R220 taxonomy (3.7 M genomes)
+mOTUs4.0_bacteria.nwk.gz	d3e34269ea09bca24f5f60ffcd340f0e	https://zenodo.org/records/17670533/files/mOTUs4.0_bacteria.nwk.gz?download=1	mOTUs v4 bacterial tree, 120,445 representative genomes (Zenodo 10.5281/zenodo.17670533)
+spire_microntology_annotations.tsv.gz	62056caa199fa3aca9b019f400149527	https://black.embl.de/~fullam/spire/microntology/ena_drop.v_2_0.microntology.v_1_0.annotations.v_0_2.tsv.gz	SPIRE habitat tags per sample (microntology v1.0)
+microntology_terms.tsv	306b147c4c2995e77495808e5c05a047	https://raw.githubusercontent.com/grp-schmidt/microntology/e0cd8db0a13095aa33ee54cb1fb1a1d09c9ed65c/microntology.terms.tsv	names of the microntology habitat terms (fixed git commit)
