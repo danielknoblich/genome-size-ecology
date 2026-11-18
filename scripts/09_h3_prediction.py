@@ -17,6 +17,7 @@
 #   predictions.tsv.gz    every held-out prediction (cached: delete to recompute)
 #   h3_summary.tsv        R² per hidden level and model
 #   h3_diff.tsv           ecology alone - relatives, combined - relatives (bootstrap 95% CI)
+#   h3_model_ci.tsv       R² of each random forest with its bootstrap 95% CI (for the figure)
 #   h3_by_type_env.tsv    R² by genome type and broad environment (hidden families)
 # Runtime: ~10 minutes on 8 CPU cores, ~4 GB of memory.
 # =============================================================================
@@ -95,10 +96,13 @@ summ.to_csv(config.TABLES / 'h3_summary.tsv', sep='\t')
 
 # %% Differences between models, 95% CI from a bootstrap over held-out groups
 rng = np.random.default_rng(0)
-rows = []
+rows, ci_rows = [], []
 for level in LEVELS:
     d = pred[pred['level'] == level].merge(hq[[level]], left_on='motu', right_index=True)
     boot = group_bootstrap(d, level, ['rf_relatives', 'rf_ecology', 'rf_combined'], rng)
+    for m, b in boot.items():
+        ci_rows.append({'level': level, 'model': m, 'R2': summ.loc[level, m],
+                        'ci_low': np.percentile(b, 2.5), 'ci_high': np.percentile(b, 97.5)})
     for name, dd in [('ecology alone - relatives', boot['rf_ecology'] - boot['rf_relatives']),
                      ('combined - relatives', boot['rf_combined'] - boot['rf_relatives'])]:
         rows.append({'level': level, 'comparison': name, 'groups': d[level].nunique(),
@@ -107,6 +111,7 @@ for level in LEVELS:
 diff = pd.DataFrame(rows)
 print(diff.round(3).to_string(index=False))
 diff.to_csv(config.TABLES / 'h3_diff.tsv', sep='\t', index=False)
+pd.DataFrame(ci_rows).to_csv(config.TABLES / 'h3_model_ci.tsv', sep='\t', index=False)
 
 # %% MAG caveat: model skill by genome type and broad environment (hidden families)
 fam = pred[pred['level'] == 'family'].merge(hq[['genome_type', 'broad_env']],

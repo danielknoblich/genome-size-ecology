@@ -10,7 +10,7 @@
 #   3. How that copy gets worse with distance: R² per distance bin (+ 95% bootstrap CI).
 #
 # Outputs (results/tables/):
-#   h1_by_rank.tsv       honest R² per rank (+ nearest relative)
+#   h1_by_rank.tsv       honest R² per rank (+ nearest relative), with 95% bootstrap CI
 #   h1_by_distance.tsv   R², CI, typical error and share of same-genus relatives per distance bin
 #   analysis_set.tsv.gz  the analysis set with log2 size and nearest-relative columns
 #                        (input of all later steps)
@@ -52,6 +52,14 @@ hq['nn_pred'] = hq['y'].reindex(nn).to_numpy()
 hq['nn_same_genus'] = hq['genus'].reindex(nn).to_numpy() == hq['genus'].to_numpy()
 tree_r2 = r2(hq['y'], hq['nn_pred'])
 by_rank.loc['nearest relative', 'honest_R2'] = tree_r2
+
+# 95% bootstrap CI per row (species resampled 1,000 times; the same resamples for every row)
+rng = np.random.default_rng(0)
+idx = [rng.integers(0, len(y), len(y)) for _ in range(1000)]
+yv = y.to_numpy()
+for name, col in [(r, f'pred_{r}') for r in RANKS] + [('nearest relative', 'nn_pred')]:
+    p = hq[col].to_numpy()
+    by_rank.loc[name, ['ci_low', 'ci_high']] = np.percentile([r2(yv[i], p[i]) for i in idx], [2.5, 97.5])
 print(by_rank.round(3))
 print(f'nearest relative: median distance {np.median(d):.3f}, same genus {hq["nn_same_genus"].mean():.0%}')
 

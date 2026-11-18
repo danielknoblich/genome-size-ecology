@@ -13,6 +13,7 @@
 #   predictions_sensitivity.tsv.gz   every held-out prediction (cached: delete to recompute)
 #   h3_sensitivity_summary.tsv       R² per hidden level and model
 #   h3_sensitivity_diff.tsv          combined - relatives, ecology alone - relatives (95% CI)
+#   h3_sensitivity_model_ci.tsv      R² of each random forest with its bootstrap 95% CI
 # Runtime: ~10 minutes on 8 CPU cores.
 # =============================================================================
 
@@ -93,10 +94,13 @@ pred = pd.read_csv(PRED_FILE, sep='\t')
 MODELS = ['rf_relatives', 'rf_ecology', 'rf_combined']
 summ = summarise(pred, MODELS)
 rng = np.random.default_rng(0)
-rows = []
+rows, ci_rows = [], []
 for level in LEVELS:
     d = pred[pred['level'] == level].merge(hq[[level]], left_on='motu', right_index=True)
     boot = group_bootstrap(d, level, MODELS, rng)
+    for m, b in boot.items():
+        ci_rows.append({'level': level, 'model': m, 'R2': summ.loc[level, m],
+                        'ci_low': np.percentile(b, 2.5), 'ci_high': np.percentile(b, 97.5)})
     for name, dd in [('combined - relatives', boot['rf_combined'] - boot['rf_relatives']),
                      ('ecology alone - relatives', boot['rf_ecology'] - boot['rf_relatives'])]:
         rows.append({'level': level, 'comparison': name, 'median': np.median(dd),
@@ -104,5 +108,6 @@ for level in LEVELS:
 diff = pd.DataFrame(rows)
 summ.to_csv(config.TABLES / 'h3_sensitivity_summary.tsv', sep='\t')
 diff.to_csv(config.TABLES / 'h3_sensitivity_diff.tsv', sep='\t', index=False)
+pd.DataFrame(ci_rows).to_csv(config.TABLES / 'h3_sensitivity_model_ci.tsv', sep='\t', index=False)
 print(summ.round(3))
 print(diff.round(3).to_string(index=False))
