@@ -42,12 +42,24 @@ elsewhere, set `GSIZE_DATA_DIR` and `GSIZE_RESULTS_DIR`.
 
 ## Pipeline
 
+Run the scripts in order with `uv run python scripts/<name>.py`. Each step reads the
+outputs of the previous ones; tables go to `results/tables/`.
+
 | Step | Script | What it does | Runtime |
 |---|---|---|---|
 | 1 | `01_download.py` | Downloads the public data and checks every file's MD5 checksum | ~1 min |
-| 2 | `02_prepare_inputs.py` | Keeps the v4.0 samples and mOTUs, presence/absence, one row per mOTU, tree | ~20 s, 3 GB RAM |
+| 2 | `02_prepare_inputs.py` | Keeps the v4.0 samples and mOTUs; presence/absence, one row per mOTU, tree | ~20 s |
+| 3 | `03_fetch_ncbi.py` | *Optional.* Re-downloads the NCBI sample descriptions that ship in `resources/` | ~1–2 h |
+| 4 | `04_habitats.py` | One sub-habitat per sample (SPIRE tags, then NCBI text; ordered keyword rules) | ~10 s |
+| 5 | `05_motu_table.py` | Genome quality, genome type, occupancy per habitat, main habitat | ~10 s |
+| 6 | `06_h1_inheritance.py` | **H1**: honest R² of relatives by rank and by tree distance | ~30 s |
+| 7 | `07_h2a_habitat_within_lineage.py` | **H2a**: 14 habitat contrasts, all / within family / within genus | ~5 s |
+| 8 | `08_h2b_cooccurrence.py` | **H2b**: co-occurrence networks; partner size similarity vs shuffled sizes | ~10 min |
+| 9 | `09_h3_prediction.py` | **H3**: random forests (relatives / ecology / both), hidden genera, families, orders | ~10 min |
+| 10 | `10_h3_sensitivity.py` | H3 with 5 relatives and ecology without partner sizes | ~10 min |
+| 11 | `11_robustness.py` | All key results in 7 versions of the data | ~25 min |
 
-<!-- TODO stage 2: habitats, mOTU table, H1, H2a, H2b, H3, sensitivity, robustness, figures -->
+<!-- TODO stage 3: figures script, run_all.py, measured total runtime and memory -->
 
 ## Data
 
