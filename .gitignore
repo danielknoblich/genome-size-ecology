@@ -1,0 +1,14 @@
+# Downloaded data and everything the pipeline produces: never in git
+data/
+results/
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+*.egg-info/
+
+# Editors and macOS
+.DS_Store
+.vscode/
+.positron/

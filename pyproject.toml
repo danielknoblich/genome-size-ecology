@@ -1,0 +1,28 @@
+[project]
+name = "gsize"
+version = "0.1.0"
+description = "Is bacterial genome size written in ancestry, ecology, or both? Analysis of the public mOTUs v4 atlas (117k species, 112k metagenomes)."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Daniel Knoblich", email = "352629231+danielknoblich@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+    "scikit-bio>=0.7.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "statsmodels>=0.15.0",
+]
+
+[dependency-groups]
+# only for working interactively (e.g. Positron / Jupyter), not needed to run the pipeline
+dev = ["ipykernel>=7.4.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
