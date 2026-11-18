@@ -1,4 +1,4 @@
-# Written in ancestry, read through ecology: what predicts bacterial genome size?
+# Predicting bacterial genome size from phylogeny and ecology
 
 > **Relatives predict most of a microbe's genome size, but where and with whom it lives
 > adds information they miss — most of all when no close relative is known.**
