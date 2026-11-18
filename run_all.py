@@ -5,7 +5,7 @@
 Steps run in order and stop at the first error. Steps that cache their slow part
 (co-occurrence edges, random-forest predictions) reuse it; delete results/ for a full rerun.
 The optional NCBI download (step 3) is skipped: its result ships with the repository.
-Takes about one hour on a laptop with 8 cores and 16 GB of memory.
+Takes about 50 minutes on a laptop with 8 cores and 16 GB of memory.
 """
 
 import subprocess

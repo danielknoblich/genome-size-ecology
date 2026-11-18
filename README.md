@@ -26,7 +26,7 @@ Error bars: 95% bootstrap intervals.*
 | **H1** | Genome size is inherited | Predict each species from its relatives (leave-one-out), by taxonomic rank and by tree distance | Close relatives explain ~80% (genus R² 0.83); distant ones barely help |
 | **H2a** | Habitat matters among relatives | Genome size ~ habitat + family / genus | Ocean differences are lineage effects; soil (+12%) and pig gut (−8%) remain within genera |
 | **H2b** | Co-occurring species have similar sizes beyond relatedness | Size difference of co-occurrence partners vs sizes shuffled within genus × MAG status | Small but robust (3.3% more similar), mainly in host-associated habitats and soil |
-| **H3** | Ecology adds predictive information, most when relatives are distant | Random forests with relatives / ecology / both; whole genera, families or orders hidden | Ecology adds at every level: R² +0.09 (new genus), +0.21 (new family), +0.42 (new order) |
+| **H3** | Ecology adds predictive information, most when relatives are distant | Random forests with relatives / ecology / both; whole genera, families or orders hidden | Ecology adds at every level: R² +0.09 (new genus), +0.20 (new family), +0.42 (new order) |
 
 These are associations, not causes. MAG bias and rule-based habitat labels are controlled,
 and all results hold in seven robustness versions of the data. All methods and judgement
@@ -45,8 +45,8 @@ uv run python run_all.py
 ```
 
 `run_all.py` downloads the public data (~320 MB, checksum-verified), runs every step and
-prints the key numbers at the end. It takes about **one hour** on a laptop with 8 cores and
-16 GB of memory (peak use ~4 GB). Tables go to `results/tables/`, figures to `results/figures/`.
+prints the key numbers at the end. It takes about **50 minutes** on a laptop with 8 cores and
+16 GB of memory (peak use ~4.5 GB). Tables go to `results/tables/`, figures to `results/figures/`.
 To keep data or results elsewhere, set `GSIZE_DATA_DIR` and `GSIZE_RESULTS_DIR`.
 
 Each script can also be run on its own (`uv run python scripts/06_h1_inheritance.py`); they are
