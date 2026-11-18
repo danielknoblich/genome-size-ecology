@@ -1,7 +1,7 @@
 [project]
 name = "gsize"
 version = "0.1.0"
-description = "Is bacterial genome size written in ancestry, ecology, or both? Analysis of the public mOTUs v4 atlas (117k species, 112k metagenomes)."
+description = "Does ecology predict bacterial genome size beyond ancestry? Analysis of the public mOTUs v4 atlas (117k species, 112k metagenomes)."
 readme = "README.md"
 license = "MIT"
 authors = [
